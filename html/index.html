@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StreetPulse Telemetry HUD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Share+Tech+Mono&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-accent="amber" data-position="bottom-right">
+  <main id="hud-root" class="hud-root is-hidden" aria-live="polite">
+    <!-- Top-center Compass & Street Telemetry Bar -->
+    <section id="compass-module" class="compass-module" aria-label="Compass and street telemetry">
+      <div class="compass-frame">
+        <div class="compass-strip-row">
+          <div class="compass-viewport">
+            <div class="compass-reticle" aria-hidden="true"></div>
+            <div id="compass-track" class="compass-track"></div>
+          </div>
+          <div class="compass-readout">
+            <span id="compass-cardinal" class="compass-cardinal">N</span>
+            <span id="compass-degrees" class="compass-degrees">000</span>
+          </div>
+        </div>
+        <div class="street-row">
+          <div class="street-primary-group">
+            <span class="street-marker" aria-hidden="true"></span>
+            <span id="street-name" class="street-name">DEL PERRO FWY</span>
+            <span id="crossing-name" class="crossing-name"></span>
+          </div>
+          <span id="zone-name" class="zone-name">DEL PERRO</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Vehicle Telemetry Cluster -->
+    <section id="vehicle-module" class="vehicle-module is-hidden" aria-label="Vehicle speed and alerts">
+      <div class="vehicle-frame">
+        <div class="vehicle-header">
+          <span class="vehicle-tag">TELEMETRY // VEH</span>
+          <span id="limit-readout" class="limit-readout">LIM 120</span>
+        </div>
+
+        <div class="vehicle-body">
+          <div class="speed-column">
+            <div class="speed-line">
+              <span id="speed-value" class="speed-value">000</span>
+              <span id="speed-unit" class="speed-unit">KM/H</span>
+            </div>
+            <div class="rpm-block">
+              <div class="rpm-meta">
+                <span class="rpm-label">RPM</span>
+                <span id="rpm-pct" class="rpm-pct">00%</span>
+              </div>
+              <div id="rpm-bar" class="rpm-bar" aria-label="Engine RPM">
+                <span class="rpm-seg"></span>
+                <span class="rpm-seg"></span>
+                <span class="rpm-seg"></span>
+                <span class="rpm-seg"></span>
+                <span class="rpm-seg"></span>
+                <span class="rpm-seg"></span>
+                <span class="rpm-seg"></span>
+                <span class="rpm-seg"></span>
+                <span class="rpm-seg rpm-high"></span>
+                <span class="rpm-seg rpm-high"></span>
+                <span class="rpm-seg rpm-red"></span>
+                <span class="rpm-seg rpm-red"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="aux-column">
+            <div class="aux-slot">
+              <span class="aux-label">GEAR</span>
+              <span id="gear-value" class="aux-value aux-gear">N</span>
+            </div>
+            <div class="aux-slot">
+              <span class="aux-label">FUEL</span>
+              <span id="fuel-value" class="aux-value">100%</span>
+              <div class="fuel-track" aria-hidden="true">
+                <div id="fuel-fill" class="fuel-fill"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-row">
+          <div id="seatbelt-cell" class="status-cell">
+            <svg class="status-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+              <rect x="2" y="4" width="5" height="8" />
+              <rect x="9" y="5" width="5" height="6" />
+              <line x1="7" y1="8" x2="9" y2="8" />
+            </svg>
+            <span id="seatbelt-label" class="status-label">BELT OK</span>
+          </div>
+
+          <div id="speed-cell" class="status-cell">
+            <svg class="status-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true">
+              <path d="M8 2.5L14 13H2L8 2.5Z" />
+              <line x1="8" y1="6.5" x2="8" y2="9.5" />
+              <line x1="8" y1="11.2" x2="8" y2="11.4" />
+            </svg>
+            <span id="speed-status-label" class="status-label">CRUISE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

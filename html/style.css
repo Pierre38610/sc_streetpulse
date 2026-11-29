@@ -1,0 +1,576 @@
+/* StreetPulse - Tactical Diegetic FiveM HUD (Preset 03)
+   Zero backdrop-filter blur, zero neon glow, strict 60/30/10 tokens, 4px/8px grid. */
+
+:root {
+  --nui-bg: rgba(11, 13, 15, 0.90);
+  --nui-panel: #15181C;
+  --nui-panel-hover: #1D2228;
+  --nui-border: rgba(255, 255, 255, 0.10);
+  --nui-border-active: rgba(255, 255, 255, 0.28);
+  --nui-text: #E6E8EB;
+  --nui-muted: #8A929B;
+  --nui-accent: #E5A00D;
+  --nui-alert: #D9383A;
+  --nui-alert-bg: rgba(217, 56, 58, 0.14);
+  --nui-seg-off: #232830;
+  --font-display: 'Barlow Condensed', 'Chakra Petch', 'Arial Narrow', sans-serif;
+  --font-mono: 'Share Tech Mono', 'JetBrains Mono', 'Consolas', monospace;
+  --ease-tactical: cubic-bezier(0.2, 0, 0, 1);
+}
+
+body[data-accent="mono"] {
+  --nui-accent: #FFFFFF;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  color: var(--nui-text);
+  font-family: var(--font-display);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.hud-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 110ms var(--ease-tactical);
+}
+
+.hud-root.is-hidden {
+  opacity: 0;
+}
+
+.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* =========================================================
+   TOP-CENTER COMPASS & STREET BAR
+   ========================================================= */
+.compass-module {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 416px;
+  transition: opacity 110ms var(--ease-tactical), transform 110ms var(--ease-tactical);
+}
+
+.compass-module.is-hidden {
+  opacity: 0;
+  transform: translate(-50%, -4px);
+}
+
+.compass-frame {
+  background: var(--nui-bg);
+  border: 1px solid var(--nui-border);
+  border-radius: 1px;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  position: relative;
+}
+
+.compass-frame::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 10px;
+  height: 1px;
+  background: var(--nui-border-active);
+  pointer-events: none;
+}
+
+.compass-strip-row {
+  display: grid;
+  grid-template-columns: 1fr 76px;
+  height: 32px;
+  border-bottom: 1px solid var(--nui-border);
+}
+
+.compass-viewport {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+
+.compass-reticle {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 8px;
+  background: var(--nui-accent);
+  z-index: 2;
+}
+
+.compass-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  will-change: transform;
+}
+
+.compass-tick {
+  width: 32px;
+  flex: 0 0 32px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 4px;
+  position: relative;
+}
+
+.compass-tick::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.compass-tick.is-major::before {
+  height: 7px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.compass-tick-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1;
+  color: var(--nui-muted);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.compass-tick.is-cardinal .compass-tick-label {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--nui-text);
+  letter-spacing: 0.08em;
+}
+
+.compass-tick.is-north .compass-tick-label {
+  color: var(--nui-accent);
+}
+
+.compass-readout {
+  background: var(--nui-panel);
+  border-left: 1px solid var(--nui-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 8px;
+}
+
+.compass-cardinal {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--nui-accent);
+  min-width: 18px;
+  text-align: center;
+}
+
+.compass-degrees {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1;
+  color: var(--nui-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.street-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 12px;
+  min-height: 28px;
+}
+
+.street-primary-group {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.street-marker {
+  width: 4px;
+  height: 8px;
+  background: var(--nui-accent);
+  flex: 0 0 4px;
+  align-self: center;
+}
+
+.street-name {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--nui-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.crossing-name {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--nui-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.crossing-name:empty {
+  display: none;
+}
+
+.zone-name {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #C4CBD3;
+  background: var(--nui-panel);
+  border: 1px solid var(--nui-border);
+  padding: 4px 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   VEHICLE TELEMETRY CLUSTER
+   ========================================================= */
+.vehicle-module {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 280px;
+  transition: opacity 110ms var(--ease-tactical), transform 110ms var(--ease-tactical);
+}
+
+body[data-position="bottom-left"] .vehicle-module {
+  right: auto;
+  left: 24px;
+}
+
+.vehicle-module.is-hidden {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.vehicle-frame {
+  background: var(--nui-bg);
+  border: 1px solid var(--nui-border);
+  border-radius: 1px;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+  position: relative;
+}
+
+.vehicle-frame::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 100%;
+  background: var(--nui-accent);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.vehicle-frame.is-alert::before {
+  background: var(--nui-alert);
+  opacity: 1;
+}
+
+.vehicle-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--nui-border);
+}
+
+.vehicle-tag {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--nui-muted);
+}
+
+.limit-readout {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  color: var(--nui-muted);
+  padding-right: 4px;
+}
+
+.limit-readout.is-overspeed {
+  color: var(--nui-alert);
+}
+
+.vehicle-body {
+  display: grid;
+  grid-template-columns: 1fr 72px;
+  gap: 12px;
+  padding: 12px;
+}
+
+.speed-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.speed-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.speed-value {
+  font-family: var(--font-mono);
+  font-size: 48px;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--nui-text);
+}
+
+.speed-value.is-overspeed {
+  color: var(--nui-alert);
+}
+
+.speed-unit {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--nui-muted);
+}
+
+.rpm-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rpm-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.rpm-label {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--nui-muted);
+  line-height: 1;
+}
+
+.rpm-pct {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--nui-muted);
+}
+
+.rpm-bar {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 4px;
+  height: 6px;
+}
+
+.rpm-seg {
+  background: var(--nui-seg-off);
+  height: 100%;
+  border-radius: 0;
+}
+
+.rpm-seg.is-lit {
+  background: var(--nui-text);
+}
+
+.rpm-seg.rpm-high.is-lit {
+  background: var(--nui-accent);
+}
+
+.rpm-seg.rpm-red.is-lit {
+  background: var(--nui-alert);
+}
+
+.aux-column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.aux-slot {
+  background: var(--nui-panel);
+  border: 1px solid var(--nui-border);
+  padding: 4px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.aux-label {
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--nui-muted);
+  line-height: 1.1;
+}
+
+.aux-value {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--nui-text);
+}
+
+.aux-gear {
+  color: var(--nui-accent);
+}
+
+.fuel-track {
+  width: 100%;
+  height: 2px;
+  background: var(--nui-seg-off);
+  margin-top: 2px;
+}
+
+.fuel-fill {
+  height: 100%;
+  width: 100%;
+  background: var(--nui-text);
+  transform-origin: left center;
+  transition: transform 110ms var(--ease-tactical);
+}
+
+.fuel-fill.is-low {
+  background: var(--nui-alert);
+}
+
+/* =========================================================
+   STATUS / ALERT STRIP
+   ========================================================= */
+.status-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--nui-border);
+}
+
+.status-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: var(--nui-panel);
+  color: var(--nui-muted);
+  transition: opacity 90ms var(--ease-tactical);
+}
+
+.status-cell + .status-cell {
+  border-left: 1px solid var(--nui-border);
+}
+
+.status-icon {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+}
+
+.status-label {
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.status-cell.is-ok {
+  color: var(--nui-text);
+}
+
+.status-cell.is-standby {
+  color: var(--nui-muted);
+}
+
+.status-cell.is-warn {
+  color: var(--nui-accent);
+}
+
+.status-cell.is-alert {
+  background: var(--nui-alert-bg);
+  color: var(--nui-alert);
+  animation: tactical-pulse 1.1s steps(2, end) infinite;
+}
+
+.status-cell.is-disabled {
+  opacity: 0.35;
+}
+
+@keyframes tactical-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.62;
+  }
+}
